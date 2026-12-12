@@ -16,6 +16,7 @@
     <nav class="tabs" aria-label="Sections">
       <a href="#log">Log</a>
       <a href="#today">Today</a>
+      <a href="#map">Map</a>
       <a href="#all">All</a>
     </nav>
   </header>
@@ -67,6 +68,11 @@
           <button class="btn" type="submit">Add to my map</button>
           <p class="hint" id="saved" role="status"></p>
         </form>
+        <div class="ai-box" id="ai-box">
+          <p class="hint" id="ai-state">Mistakes are sorted by key words. Turn on the on-device AI to sort the rest and find repeating patterns. It downloads about 40 MB once and runs in this browser.</p>
+          <button class="btn small ghost" type="button" id="ai-on">Turn on on-device AI</button>
+          <progress id="ai-progress" max="100" value="0" hidden></progress>
+        </div>
       </section>
 
       <section class="card today" id="today" aria-labelledby="today-h">
@@ -76,8 +82,21 @@
       </section>
     </div>
 
+    <section class="map-sec" id="map" aria-labelledby="map-h">
+      <h2 id="map-h">Your map</h2>
+      <p class="hint">Each row is a topic, each column a kind of mistake. Red dots are still open, green ones are fixed. Tap a dot to see those mistakes.</p>
+      <div class="map-wrap"><svg id="mapsvg" role="img" aria-labelledby="map-h"></svg></div>
+    </section>
+
+    <section class="patterns" id="patterns-sec" aria-labelledby="pat-h" hidden>
+      <h2 id="pat-h">Patterns</h2>
+      <p class="hint">Mistakes you described in nearly the same words. Fixing one habit fixes all of them.</p>
+      <ul class="pat-list" id="patterns"></ul>
+    </section>
+
     <section class="all" id="all" aria-labelledby="all-h">
       <h2 id="all-h">All mistakes</h2>
+      <p class="filter" id="filter" hidden></p>
       <ul class="list" id="list"></ul>
       <p class="tools">
         <button class="link" type="button" id="export">Download my data</button>

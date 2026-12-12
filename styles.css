@@ -103,3 +103,49 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
   .hero, .board { grid-template-columns: 1fr; }
   .row { grid-template-columns: 1fr; }
 }
+
+/* Kinds */
+.m { grid-template-columns: 1fr auto; align-items: start; }
+.m.fixed { opacity: 0.7; }
+.m-main p { margin: 0 0 4px; }
+.m-side { display: grid; gap: 8px; justify-items: end; }
+.when { color: var(--muted); font-size: 0.9rem; }
+.kind-wrap { display: grid; justify-items: end; gap: 2px; }
+.kind { font-size: 0.9rem; padding: 6px 10px; border-radius: 999px; font-weight: 600; }
+.kind.k-none { border-color: var(--red); color: var(--red); }
+.by { font-size: 0.78rem; color: var(--muted); }
+.tip { margin: 0 0 10px; padding: 6px 10px; background: var(--marker); border-radius: 4px; display: inline-block; font-weight: 500; }
+.filter { color: var(--muted); }
+
+/* AI box */
+.ai-box { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line); display: grid; gap: 10px; }
+.btn.ghost { background: #fff; color: var(--ink); border: 2px solid var(--ink); }
+.btn:disabled { opacity: 0.6; cursor: progress; }
+progress { width: 100%; height: 8px; accent-color: var(--ink); }
+
+/* Map */
+.map-sec { margin-top: 56px; }
+.map-wrap { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; overflow-x: auto; }
+#mapsvg { display: block; width: 100%; min-width: 640px; height: auto; }
+.mh { font: 700 15px var(--display); fill: var(--ink); }
+.mt { font: 600 16px var(--text); fill: var(--ink); }
+.rule { stroke: var(--grid); stroke-width: 1; }
+.empty { font: 500 16px var(--text); fill: var(--muted); }
+.dot { cursor: pointer; transform-box: fill-box; transform-origin: center; animation: pop 400ms cubic-bezier(.3,1.6,.6,1) both; }
+.dot .open { fill: var(--red); }
+.dot .fixed { fill: var(--green); opacity: 0.35; }
+.dot .n { font: 700 14px var(--display); fill: #fff; pointer-events: none; }
+.dot:hover .open, .dot:focus-visible .open { stroke: var(--ink); stroke-width: 3; }
+.dot:focus { outline: none; }
+@keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+
+/* Patterns */
+.patterns { margin-top: 48px; }
+.pat-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.pat { background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--red); border-radius: 8px; padding: 14px 18px; }
+.pat-h { font: 700 1.1rem/1.3 var(--display); margin: 0 0 8px; }
+.pat ul { margin: 0 0 10px; padding-left: 1.1em; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .dot { animation: none; }
+}
