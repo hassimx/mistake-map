@@ -149,3 +149,26 @@ progress { width: 100%; height: 8px; accent-color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   .dot { animation: none; }
 }
+
+/* Hero actions and the red pen */
+.hero-acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; }
+a.btn { text-decoration: none; display: inline-block; }
+.draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ink 900ms 500ms cubic-bezier(.5,.1,.3,1) forwards; }
+.draw.d2 { animation-delay: 1300ms; animation-duration: 500ms; }
+.late { opacity: 0; animation: show 400ms 1750ms ease forwards; }
+@keyframes ink { to { stroke-dashoffset: 0; } }
+@keyframes show { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .draw { animation: none; stroke-dashoffset: 0; }
+  .late { animation: none; opacity: 1; }
+}
+.tools { display: flex; flex-wrap: wrap; gap: 18px; }
+.file { cursor: pointer; }
+
+@media (max-width: 520px) {
+  .top { gap: 8px; }
+  .tabs { gap: 0; }
+  .tabs a { padding: 6px 8px; font-size: 0.95rem; }
+  .logo { font-size: 1.15rem; }
+  .card { padding: 18px 16px; }
+}

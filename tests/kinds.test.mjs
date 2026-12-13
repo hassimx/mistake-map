@@ -31,3 +31,17 @@ test("map rows put topics with the most open mistakes first", () => {
   assert.deepEqual(rows[0].cells.rule, { open: 2, fixed: 0 });
   assert.deepEqual(rows[0].cells.slip, { open: 0, fixed: 1 });
 });
+
+import { sample } from "../src/sample.js";
+import { dueToday, isFixed } from "../src/schedule.js";
+import { KINDS } from "../src/kinds.js";
+
+test("sample data is valid and has something to retry and something fixed", () => {
+  const s = sample("2026-12-13");
+  for (const m of s) {
+    assert.ok(m.topic && m.problem && m.what);
+    assert.ok(m.kind in KINDS);
+  }
+  assert.ok(dueToday(s, "2026-12-13").length > 0);
+  assert.ok(s.some(isFixed));
+});

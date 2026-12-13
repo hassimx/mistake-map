@@ -3,6 +3,7 @@ import { newMistake, retry, dueToday, dayKey, isFixed, STEPS } from "./schedule.
 import { KINDS, guessByWords } from "./kinds.js";
 import { groups, grid } from "./patterns.js";
 import { drawMap } from "./map.js";
+import { sample } from "./sample.js";
 
 const SUBJECTS = { maths: "Maths", physics: "Physics", chemistry: "Chemistry", cs: "Programming", english: "English", other: "Other" };
 const AI_KEY = "mistake-map:ai";
@@ -130,6 +131,7 @@ function render() {
     f.hidden = true;
   }
   document.getElementById("list").replaceChildren(...shown.map(listItem));
+  document.getElementById("clear-sample").hidden = !list.some((m) => m.sample);
 
   const topics = [...new Set(list.map((m) => m.topic))];
   document.getElementById("topics").replaceChildren(...topics.map((t) => el("option", { value: t })));
@@ -200,7 +202,37 @@ async function turnOnAi() {
 }
 
 document.getElementById("ai-on").addEventListener("click", turnOnAi);
-document.getElementById("export").addEventListener("click", () => exportFile(list));
+document.getElementById("export").addEventListener("click", () => exportFile(list.filter((m) => !m.sample)));
+
+document.getElementById("sample").addEventListener("click", () => {
+  list = [...list.filter((m) => !m.sample), ...sample(today())];
+  commit();
+  document.getElementById("map").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+document.getElementById("clear-sample").addEventListener("click", () => {
+  list = list.filter((m) => !m.sample);
+  for (const id of [...vectors.keys()]) if (id.startsWith("sample-")) vectors.delete(id);
+  commit();
+});
+
+// Load a file saved with "Download my data"; entries already here are kept.
+document.getElementById("import").addEventListener("change", async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!Array.isArray(data)) throw new Error("not a list");
+    const have = new Set(list.map((m) => m.id));
+    const fresh = data.filter((m) => m && m.id && m.topic && m.problem && m.what && !have.has(m.id));
+    list = [...list, ...fresh];
+    commit();
+    document.getElementById("saved").textContent = `Loaded ${fresh.length} mistakes from the file.`;
+  } catch {
+    document.getElementById("saved").textContent = "That file isn't a Mistake Map file. Use one saved with “Download my data”.";
+  }
+  e.target.value = "";
+});
 
 render();
 try { if (localStorage.getItem(AI_KEY) === "1") turnOnAi(); } catch { /* storage blocked */ }
